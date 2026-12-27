@@ -141,4 +141,4 @@ and 24Cxx EEPROM models.
 ## Related projects
 
 - **[icom-docs](https://github.com/OpenHamShack/icom-docs)** — the reverse-engineering reference these machines are built from.
-- **[OpenHamShack hypervisor](https://github.com/OpenHamShack/hypervisor)** — a separate, source-only clean-room emulator for the same radios.
+- **[OpenHamShack hypervisor](https://github.com/OpenHamShack/hypervisor)** — a separate emulator for the same radios, written from scratch in Rust (source only).
