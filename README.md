@@ -137,3 +137,8 @@ The SSTV mode timings and VIS codes in `sdk/examples/sstv-rx/` follow
 [slowrx-cli](https://github.com/sgarriga/slowrx-cli); the decoder itself is original. The QEMU
 machine builds on [QEMU](https://www.qemu.org/) (GPL-2.0-or-later) and reuses its generic SD-card
 and 24Cxx EEPROM models.
+
+## Related projects
+
+- **[icom-docs](https://github.com/OpenHamShack/icom-docs)** — the reverse-engineering reference these machines are built from.
+- **[OpenHamShack hypervisor](https://github.com/OpenHamShack/hypervisor)** — a separate, source-only clean-room emulator for the same radios.
