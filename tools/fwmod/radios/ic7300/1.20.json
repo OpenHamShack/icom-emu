@@ -1,0 +1,660 @@
+{
+  "fwmod_table": 1,
+  "firmware": {
+    "model": "IC-7300",
+    "version": "1.20",
+    "container_md5": "5f89c2e8e04abcac18136eca42c05b71"
+  },
+  "codec": "ic7300-lzss-v1",
+  "facts": {
+    "body_length": 3738340,
+    "stock_body_end": "0x20395ae4",
+    "stack_top": "0x205d7e80",
+    "coverage_table_locations_unavailable": "Coverage-table locations are outside this UI investigation; legacy signature-based selector recipes remain supported, but no new ROM-table offsets are inferred.",
+    "ui": {
+      "beep_index": 29,
+      "sd_screen": 43,
+      "sd_registry": "0x2018994c",
+      "sd_list": "0x201895a4",
+      "function_list": "0x2018942c",
+      "header_array": "0x20314b7c",
+      "splash_draw": "0x2009e5b4",
+      "font2_end": "0x246428",
+      "font2_size_prefix_refs": [
+        "0x2005b0ec"
+      ],
+      "stack_top": "0x205d7e80",
+      "sd_row_count": 8
+    },
+    "emulator": {
+      "catalog": "0x201807c4",
+      "power_on": true
+    }
+  },
+  "regions": [
+    {
+      "id": "font2-slack",
+      "space": "flash",
+      "kind": "padding",
+      "start": "0x246428",
+      "end": "0x250000",
+      "evidence": "Same-release sized font2 ends at flash 0x246428; chunk3 starts at 0x250000. The fixed font slot, including slack, is inside the main update seal and flash extent (notes/container-format.md). discover_ui.py checks the size prefix, zero padding and absence of body literals into the slack; facts.ui records the size-prefix consumer reference. The existing size-prefixed font consumer (docs/PATCH-LOGO-IC7300.md) bounds font reads. emu_check.py follows the replacement header/pointer and compares the mask and later stock receive display; see the task report."
+    },
+    {
+      "id": "fwmod-ram",
+      "space": "body",
+      "kind": "free-ram",
+      "start": "0x205f0000",
+      "end": "0x20600000",
+      "evidence": "Reset stack-top literal 0x200050c0 is 0x205d7e80; stock body ends at 0x20395ae4, below this region. Same-release emu_check.py stock run seeds address-keyed markers before reset and checks all 65536 bytes after boot and both SD CARD pages, with a changed startup/stack page as positive control. Scope limited to that scenario; see tasks/emu-emu7300fwmodoldrelea/report.txt."
+    },
+    {
+      "id": "homebrew-loader",
+      "space": "body",
+      "kind": "free-ram",
+      "start": "0x20600000",
+      "end": "0x20610000",
+      "evidence": "sdk/include/hb/abi.h's 64 KiB loader block; never written by the firmware (ram_marker_sweep.py, notes/memory-map.md); the loader's bss is emitted into the image (sdk/loader/loader.ld)"
+    }
+  ],
+  "assets": {
+    "boot_logo": {
+      "placement": "container",
+      "domain": "main",
+      "space": "flash",
+      "location": "raw chunk3 masks and body image headers",
+      "evidence": "notes/container-format.md; notes/ui-menu.md; notes/band-plans.md"
+    },
+    "menu_tiles": {
+      "placement": "container",
+      "domain": "main",
+      "space": "body",
+      "location": "main CPU image and loader-provided masks",
+      "evidence": "notes/container-format.md; notes/ui-menu.md; notes/band-plans.md"
+    },
+    "fonts": {
+      "placement": "container",
+      "domain": "main",
+      "space": "flash",
+      "location": "raw font1 and font2 slots",
+      "evidence": "notes/container-format.md; notes/ui-menu.md; notes/band-plans.md"
+    },
+    "label_text": {
+      "placement": "container",
+      "domain": "main",
+      "space": "body",
+      "location": "main CPU code/data image",
+      "evidence": "notes/container-format.md; notes/ui-menu.md; notes/band-plans.md"
+    },
+    "coverage_tables": {
+      "placement": "container",
+      "domain": "main",
+      "space": "body",
+      "location": "main CPU code/data image",
+      "evidence": "notes/container-format.md; notes/ui-menu.md; notes/band-plans.md"
+    },
+    "code": {
+      "placement": "container",
+      "domain": "main",
+      "space": "body",
+      "location": "main CPU LZSS image",
+      "evidence": "notes/container-format.md; notes/ui-menu.md; notes/band-plans.md"
+    }
+  },
+  "features": {
+    "region": {
+      "strategy": "arm-diode-v1",
+      "asset_classes": [
+        "coverage_tables",
+        "code"
+      ],
+      "evidence": "notes/diode-matrix.md and notes/band-plans.md; unique masked scan and remap signatures found in all ten releases by the original implementation",
+      "body_base": "0x20005000",
+      "scan_head": [
+        [
+          "0xe92d4ff8",
+          "0xffffffff"
+        ],
+        [
+          "0xe3a00000",
+          "0xffffffff"
+        ],
+        [
+          "0xe58d0000",
+          "0xffffffff"
+        ],
+        [
+          "0xe3a04001",
+          "0xffffffff"
+        ],
+        [
+          "0xe59f7000",
+          "0xfffff000"
+        ],
+        [
+          "0xe1d7a1b4",
+          "0xffffffff"
+        ]
+      ],
+      "scan_tail": [
+        [
+          "0xe1c7a1b4",
+          "0xffffffff"
+        ],
+        [
+          "0xe59f1000",
+          "0xfffff000"
+        ],
+        [
+          "0xe59d0000",
+          "0xffffffff"
+        ],
+        [
+          "0xe5810000",
+          "0xffffffff"
+        ],
+        [
+          "0xe8bd8ff8",
+          "0xffffffff"
+        ]
+      ],
+      "remap": [
+        [
+          "0xe92d4001",
+          "0xffffffff"
+        ],
+        [
+          "0xe59d0000",
+          "0xffffffff"
+        ],
+        [
+          "0xe7e013d0",
+          "0xffffffff"
+        ],
+        [
+          "0xe7e00350",
+          "0xffffffff"
+        ],
+        [
+          "0xe0810080",
+          "0xffffffff"
+        ]
+      ],
+      "remap_offset": 44,
+      "mov_stock": "0xe3a00000",
+      "mov_general": "0xe3a00003",
+      "common_diodes": "0x11ee1",
+      "regions_by_name": {
+        "usa": {
+          "number": "#02",
+          "extra_diodes": [],
+          "code": 0,
+          "plan": "160-6 m incl. 60 m channels; no 4 m"
+        },
+        "jap": {
+          "number": "#01",
+          "extra_diodes": [
+            420,
+            423
+          ],
+          "code": 0,
+          "plan": "as USA, plus Japan's 4630 kHz emergency mode"
+        },
+        "eur": {
+          "number": "#03",
+          "extra_diodes": [
+            410,
+            417
+          ],
+          "code": 2,
+          "plan": "160-6 m (6 m 50-52 MHz) and 4 m 70.0-70.5 MHz"
+        },
+        "itr": {
+          "number": "#05",
+          "extra_diodes": [
+            407,
+            417
+          ],
+          "code": 3,
+          "plan": "as EUR, 160 m from 1.830 MHz"
+        },
+        "esp": {
+          "number": "#06",
+          "extra_diodes": [
+            407,
+            413,
+            417
+          ],
+          "code": 4,
+          "plan": "as EUR, 160 m 1.810-1.850, 4 m 70.150-70.250 MHz"
+        },
+        "tpe": {
+          "number": "#07",
+          "extra_diodes": [
+            407,
+            410
+          ],
+          "code": 5,
+          "plan": "channelised 80 m and 6 m, 30 m 10.130-10.150; no 4 m"
+        },
+        "kor": {
+          "number": "#08",
+          "extra_diodes": [
+            407,
+            410,
+            413
+          ],
+          "code": 6,
+          "plan": "narrow 160/80 m; 6 m 50-54 MHz; no 4 m"
+        },
+        "exp": {
+          "number": "#12",
+          "extra_diodes": [
+            404,
+            413
+          ],
+          "code": 7,
+          "plan": "as USA, 160 m from 1.810 MHz"
+        }
+      },
+      "region_warning": "Choose the region your licence covers. Transmitting outside your licence is illegal and is the operator's responsibility. This makes the radio use another market version's transmit band plan; receive is unchanged (0.03-74.8 MHz on every version).",
+      "general_warning": "Transmitting outside your licence is illegal and is the operator's responsibility. This lets the radio transmit anywhere from 0.1 to 74.8 MHz, including frequencies outside the amateur bands. Keep it off unless you hold a licence or authority that covers where you will transmit.",
+      "bands": {
+        "rx_hz": [
+          30000,
+          74800000
+        ],
+        "general_tx_hz": [
+          [
+            100000,
+            29999999
+          ],
+          [
+            30000000,
+            74800000
+          ]
+        ],
+        "general_selector": 3
+      }
+    },
+    "gc-tx": {
+      "strategy": "arm-diode-v1",
+      "asset_classes": [
+        "coverage_tables",
+        "code"
+      ],
+      "evidence": "notes/diode-matrix.md and notes/band-plans.md; unique masked scan and remap signatures found in all ten releases by the original implementation",
+      "body_base": "0x20005000",
+      "scan_head": [
+        [
+          "0xe92d4ff8",
+          "0xffffffff"
+        ],
+        [
+          "0xe3a00000",
+          "0xffffffff"
+        ],
+        [
+          "0xe58d0000",
+          "0xffffffff"
+        ],
+        [
+          "0xe3a04001",
+          "0xffffffff"
+        ],
+        [
+          "0xe59f7000",
+          "0xfffff000"
+        ],
+        [
+          "0xe1d7a1b4",
+          "0xffffffff"
+        ]
+      ],
+      "scan_tail": [
+        [
+          "0xe1c7a1b4",
+          "0xffffffff"
+        ],
+        [
+          "0xe59f1000",
+          "0xfffff000"
+        ],
+        [
+          "0xe59d0000",
+          "0xffffffff"
+        ],
+        [
+          "0xe5810000",
+          "0xffffffff"
+        ],
+        [
+          "0xe8bd8ff8",
+          "0xffffffff"
+        ]
+      ],
+      "remap": [
+        [
+          "0xe92d4001",
+          "0xffffffff"
+        ],
+        [
+          "0xe59d0000",
+          "0xffffffff"
+        ],
+        [
+          "0xe7e013d0",
+          "0xffffffff"
+        ],
+        [
+          "0xe7e00350",
+          "0xffffffff"
+        ],
+        [
+          "0xe0810080",
+          "0xffffffff"
+        ]
+      ],
+      "remap_offset": 44,
+      "mov_stock": "0xe3a00000",
+      "mov_general": "0xe3a00003",
+      "common_diodes": "0x11ee1",
+      "regions_by_name": {
+        "usa": {
+          "number": "#02",
+          "extra_diodes": [],
+          "code": 0,
+          "plan": "160-6 m incl. 60 m channels; no 4 m"
+        },
+        "jap": {
+          "number": "#01",
+          "extra_diodes": [
+            420,
+            423
+          ],
+          "code": 0,
+          "plan": "as USA, plus Japan's 4630 kHz emergency mode"
+        },
+        "eur": {
+          "number": "#03",
+          "extra_diodes": [
+            410,
+            417
+          ],
+          "code": 2,
+          "plan": "160-6 m (6 m 50-52 MHz) and 4 m 70.0-70.5 MHz"
+        },
+        "itr": {
+          "number": "#05",
+          "extra_diodes": [
+            407,
+            417
+          ],
+          "code": 3,
+          "plan": "as EUR, 160 m from 1.830 MHz"
+        },
+        "esp": {
+          "number": "#06",
+          "extra_diodes": [
+            407,
+            413,
+            417
+          ],
+          "code": 4,
+          "plan": "as EUR, 160 m 1.810-1.850, 4 m 70.150-70.250 MHz"
+        },
+        "tpe": {
+          "number": "#07",
+          "extra_diodes": [
+            407,
+            410
+          ],
+          "code": 5,
+          "plan": "channelised 80 m and 6 m, 30 m 10.130-10.150; no 4 m"
+        },
+        "kor": {
+          "number": "#08",
+          "extra_diodes": [
+            407,
+            410,
+            413
+          ],
+          "code": 6,
+          "plan": "narrow 160/80 m; 6 m 50-54 MHz; no 4 m"
+        },
+        "exp": {
+          "number": "#12",
+          "extra_diodes": [
+            404,
+            413
+          ],
+          "code": 7,
+          "plan": "as USA, 160 m from 1.810 MHz"
+        }
+      },
+      "region_warning": "Choose the region your licence covers. Transmitting outside your licence is illegal and is the operator's responsibility. This makes the radio use another market version's transmit band plan; receive is unchanged (0.03-74.8 MHz on every version).",
+      "general_warning": "Transmitting outside your licence is illegal and is the operator's responsibility. This lets the radio transmit anywhere from 0.1 to 74.8 MHz, including frequencies outside the amateur bands. Keep it off unless you hold a licence or authority that covers where you will transmit.",
+      "bands": {
+        "rx_hz": [
+          30000,
+          74800000
+        ],
+        "general_tx_hz": [
+          [
+            100000,
+            29999999
+          ],
+          [
+            30000000,
+            74800000
+          ]
+        ],
+        "general_selector": 3
+      },
+      "restricted": true,
+      "default": "off"
+    },
+    "labels": {
+      "strategy": "pointer-text-v1",
+      "asset_classes": [
+        "label_text",
+        "code"
+      ],
+      "evidence": "tools/fwmod/radios/ic7300/discover_ui.py: unique Firmware Update catalog anchor (index 18); SET descriptor anchor, bounded handler/flag/string record runs; consecutive Beep Level/Beep Level Limit records, independently found boundaries. Per-release record and pointer MD5s below; SD CARD registry/list and emulator observations in facts.ui/facts.emulator; task report records the actual checks.",
+      "body_base": "0x20005000",
+      "encoding": "ascii",
+      "printable": [
+        32,
+        126
+      ],
+      "icon_below": 32,
+      "alignment": 4,
+      "relocation_region": "fwmod-ram",
+      "regions": [
+        "fwmod-ram"
+      ],
+      "tables": [
+        {
+          "name": "catalog",
+          "base": "0x201807c4",
+          "record": 20,
+          "count": 37,
+          "field": 12,
+          "index_base": 0,
+          "icon": false,
+          "max_length": 24
+        },
+        {
+          "name": "screen-title",
+          "base": "0x2018170c",
+          "record": 24,
+          "count": 90,
+          "field": 8,
+          "index_base": 19,
+          "icon": false,
+          "max_length": 27
+        },
+        {
+          "name": "screen-label",
+          "base": "0x2018170c",
+          "record": 24,
+          "count": 90,
+          "field": 12,
+          "index_base": 19,
+          "icon": true,
+          "max_length": 27
+        },
+        {
+          "name": "setting",
+          "base": "0x201824cc",
+          "record": 64,
+          "count": 261,
+          "field": 40,
+          "index_base": 0,
+          "icon": false,
+          "max_length": 35
+        }
+      ],
+      "checks": [
+        {
+          "space": "body",
+          "addr": "0x201807c4",
+          "length": 740,
+          "md5": "e82cee11a616c289978a3edb0d05dca0"
+        },
+        {
+          "space": "body",
+          "addr": "0x2018170c",
+          "length": 2160,
+          "md5": "2061f6eaebe4fe046c9b0f47ae9cf9ca"
+        },
+        {
+          "space": "body",
+          "addr": "0x2018170c",
+          "length": 2160,
+          "md5": "2061f6eaebe4fe046c9b0f47ae9cf9ca"
+        },
+        {
+          "space": "body",
+          "addr": "0x201824cc",
+          "length": 16704,
+          "md5": "781eebe6b5f5b46d3cde899e46161422"
+        }
+      ]
+    },
+    "logo": {
+      "strategy": "a8-arm-splash-v1",
+      "asset_classes": [
+        "boot_logo",
+        "code"
+      ],
+      "evidence": "tools/fwmod/radios/ic7300/discover_ui.py: independent unique dimension/XIP-pointer searches for all three images; unique three-header pointer array; unique ARM x/y immediate pairs, stack halfword stores, image indices 0/1 and BLs to the same splash draw routine. Pointer+4 extents fit chunk3 exactly (notes/container-format.md; docs/PATCH-LOGO-IC7300.md). Header/instruction MD5s below; facts.ui records reference addresses; emulator results are in the task report.",
+      "body_base": "0x20005000",
+      "container_bias": "0x2c",
+      "space": "flash",
+      "region": "font2-slack",
+      "regions": [
+        "font2-slack"
+      ],
+      "pixel_format": "a8",
+      "stride_alignment": 4,
+      "placement_alignment": 256,
+      "pointer_base": "0x18000000",
+      "pointer_bias": 4,
+      "screen": [
+        480,
+        272
+      ],
+      "subtitle_top": 165,
+      "centre": [
+        240,
+        121
+      ],
+      "ring_offset": [
+        -13,
+        -35
+      ],
+      "headers": [
+        {
+          "addr": "0x20308f58",
+          "width": 34,
+          "height": 33,
+          "pointer": "0x18250000"
+        },
+        {
+          "addr": "0x20308f70",
+          "width": 154,
+          "height": 44,
+          "pointer": "0x182504a4"
+        }
+      ],
+      "positions": {
+        "ring_x": "0x200831a4",
+        "ring_y": "0x200831ac",
+        "word_x": "0x200831e0",
+        "word_y": "0x200831e8"
+      },
+      "checks": [
+        {
+          "space": "body",
+          "addr": "0x20308f58",
+          "length": 24,
+          "md5": "34d90d18a38522511789f2166ecd2e51"
+        },
+        {
+          "space": "body",
+          "addr": "0x20308f70",
+          "length": 24,
+          "md5": "0cc9c7ebb1a1dd199c461647c7c096b0"
+        },
+        {
+          "space": "body",
+          "addr": "0x200831a4",
+          "length": 4,
+          "md5": "5b6f295fdef0413b25c7d3d8a9332dfb"
+        },
+        {
+          "space": "body",
+          "addr": "0x200831ac",
+          "length": 4,
+          "md5": "cd4bcd9500c9a54721fc338d0f2f8466"
+        },
+        {
+          "space": "body",
+          "addr": "0x200831e0",
+          "length": 4,
+          "md5": "a6d4ba3d1329a1c0a66f576fe8029bdc"
+        },
+        {
+          "space": "body",
+          "addr": "0x200831e8",
+          "length": 4,
+          "md5": "60cef51ea97c798231849394c1520ae9"
+        },
+        {
+          "space": "body",
+          "addr": "0x20314b7c",
+          "length": 12,
+          "md5": "38e61a7616a7d0204c080867ae03e4e1"
+        },
+        {
+          "space": "flash",
+          "addr": "0x250004",
+          "length": 1188,
+          "md5": "19b5e4d91d0bd8affbe83ffbd09f2053"
+        },
+        {
+          "space": "flash",
+          "addr": "0x2504a8",
+          "length": 6864,
+          "md5": "0a95fee5983727e9b3c1e94b2138d9ae"
+        }
+      ]
+    }
+  },
+  "unavailable": {
+    "loader": "sdk/loader/build.py has proved hooks for 1.42 only.",
+    "menu-tiles": "No proved MENU draw/command hook table for this release.",
+    "fonts": "Fonts are in the update container, but no font-swap format/renderer recipe is proved."
+  }
+}

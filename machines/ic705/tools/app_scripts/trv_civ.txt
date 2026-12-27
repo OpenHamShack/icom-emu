@@ -1,0 +1,135 @@
+# SQ6EMM's transverter mode on the screen and over CI-V (forum claims 4-7 and 9).
+# TRV1 is set from its menu (RF 2400000 kHz, IF 432000 kHz), the VFO is put in its IF band,
+# TRV1 is made active, and then: the dial's 10 Hz steps across a kHz boundary (claim 4), 05
+# in 5- and 6-byte forms and the 00 transceive command (claim 5), 03 at four RF values set
+# by writing TRV1's RF/IF words at ${TRVTAB} (claims 6 and 7). Every CI-V reply is printed;
+# screendumps go to the run directory.
+until 35000
+civ 050000003204 800
+civ 03 800
+# MENU > SET > page 4 > Transverter > TRV1
+key MENU
+wait 1500
+tap 428 206
+wait 1500
+tap 450 160
+wait 1200
+tap 450 160
+wait 1200
+tap 450 160
+wait 1500
+tap 120 117          # Transverter
+wait 2000
+shot trv-list-fresh
+tap 120 117          # TRV1
+wait 2000
+shot trv1-fresh
+hmp xp /16wx ${TRVTAB}
+tap 120 55           # RF (kHz): keypad
+wait 1500
+tap 153 92           # 2
+tap 52 142           # 4
+tap 153 243          # 0
+tap 153 243
+tap 153 243
+tap 153 243
+tap 153 243
+wait 500
+shot rf-typed
+tap 441 193          # ENT
+wait 1500
+tap 120 117          # IF (kHz)
+wait 1500
+tap 52 142           # 4
+tap 254 92           # 3
+tap 153 92           # 2
+tap 153 243
+tap 153 243
+tap 153 243
+wait 500
+tap 441 193          # ENT
+wait 1500
+shot trv1-set
+hmp xp /16wx ${TRVTAB}
+tap 450 240          # back to the Transverter list
+wait 1500
+tap 200 55           # Active
+wait 1500
+tap 120 117          # TRV1
+wait 1500
+shot trv-active
+key EXIT
+wait 800
+key EXIT
+wait 800
+key EXIT
+wait 1500
+shot main-trv1
+civ 03 800
+# Claim 4: 10 Hz steps across a kHz boundary. RF 2400.040.70 is IF 432.040.70.
+civ 050007043204 800
+wait 800
+shot dial-0
+civ 03 800
+qom /machine dial 1
+wait 800
+shot dial-1
+civ 03 800
+qom /machine dial 1
+wait 800
+shot dial-2
+civ 03 800
+qom /machine dial 1
+wait 800
+shot dial-3
+civ 03 800
+qom /machine dial 1
+wait 800
+shot dial-4
+civ 03 800
+qom /machine dial -2
+wait 800
+shot dial-back
+civ 03 800
+# Claim 5: 05 in RF terms, 6 bytes (IC-905 form, PA5DJ's 2400.567 MHz), then 5 bytes, then 00.
+civ 05007056002400 800
+civ 03 800
+shot after-05-6byte
+civ 050070560024 800
+civ 03 800
+shot after-05-5byte
+civ 000070560024 800
+civ 03 800
+shot after-00
+# Claims 6 and 7: RF at 1296, 10368, 24048 and 122250 MHz, IF 432 MHz (RF, IF words in kHz).
+poke ${TRVTAB} 80c6130080970600
+wait 2000
+civ 03 800
+shot rf-1296
+poke ${TRVTAB} 00349e0080970600
+wait 2000
+civ 03 800
+shot rf-10368
+poke ${TRVTAB} 80f16e0180970600
+wait 2000
+civ 03 800
+shot rf-24048
+poke ${TRVTAB} 1063490780970600
+wait 2000
+civ 03 800
+shot rf-122250
+key MENU
+wait 1500
+tap 428 206
+wait 1500
+tap 450 160
+wait 1200
+tap 450 160
+wait 1200
+tap 450 160
+wait 1500
+tap 120 117
+wait 2000
+tap 120 117
+wait 2000
+shot trv1-122250

@@ -1,0 +1,33 @@
+{
+  "default": "off",
+  "firmware": [
+    {
+      "container_md5": "ea3684aab258ad2fe72318f71e0a1977",
+      "model": "IC-7300",
+      "version": "1.42"
+    }
+  ],
+  "fwmod": 1,
+  "generator": {
+    "name": "gc-tx",
+    "params": {},
+    "version": 1
+  },
+  "id": "gc-tx",
+  "ops": [
+    {
+      "addr": "0x2003bd60",
+      "expect": "0000a0e3",
+      "new": "0300a0e3",
+      "note": "TX-table remap: D419+D422 fitted -> selector 3 (0.1-74.8 MHz)",
+      "op": "replace_bytes",
+      "space": "body"
+    }
+  ],
+  "restricted": true,
+  "summary": "The firmware equivalent of removing D422: the TX-table selector picks the continuous 0.1-74.8 MHz table instead of the region's band plan. Receive is unchanged (already 0.03-74.8 MHz).",
+  "title": "General-coverage transmit (0.1-74.8 MHz)",
+  "warnings": [
+    "Transmitting outside your licence is illegal and is the operator's responsibility. This lets the radio transmit anywhere from 0.1 to 74.8 MHz, including frequencies outside the amateur bands. Keep it off unless you hold a licence or authority that covers where you will transmit."
+  ]
+}

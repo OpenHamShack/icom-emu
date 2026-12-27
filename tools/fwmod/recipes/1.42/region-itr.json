@@ -1,0 +1,36 @@
+{
+  "default": "off",
+  "firmware": [
+    {
+      "container_md5": "ea3684aab258ad2fe72318f71e0a1977",
+      "model": "IC-7300",
+      "version": "1.42"
+    }
+  ],
+  "fwmod": 1,
+  "generator": {
+    "name": "region",
+    "params": {
+      "region": "itr"
+    },
+    "version": 1
+  },
+  "group": "region",
+  "id": "region-itr",
+  "ops": [
+    {
+      "addr": "0x2003bb88",
+      "expect": "f84f2de90000a0e300008de50140a0e3547c9fe5",
+      "new": "681c9fe5e50e03e3010040e3000081e51eff2fe1",
+      "note": "diode_matrix_scan: store 0x013ee5 instead of scanning",
+      "op": "replace_bytes",
+      "space": "body"
+    }
+  ],
+  "restricted": false,
+  "summary": "Transmit band plan of the ITR version (#05, region code 3): as EUR, 160 m from 1.830 MHz. Overrides the configuration diode scan with that version's diodes (0x013ee5).",
+  "title": "Band plan: ITR (#05)",
+  "warnings": [
+    "Choose the region your licence covers. Transmitting outside your licence is illegal and is the operator's responsibility. This makes the radio use another market version's transmit band plan; receive is unchanged (0.03-74.8 MHz on every version)."
+  ]
+}

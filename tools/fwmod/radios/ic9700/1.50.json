@@ -1,0 +1,95 @@
+{
+  "assets": {
+    "boot_logo": {
+      "domain": "main",
+      "evidence": "Container presence/location and factory alternatives are not yet proved; this provisional envelope placement grants no write access. No offsets or feature anchors are claimed.",
+      "location": "Boot logo: not yet located in the IC-9700 update",
+      "placement": "container"
+    },
+    "code": {
+      "domain": "main",
+      "evidence": "Main ARM vectors, AVSX3913 tag, decompressed length and SHA-256 verified. The external whole-file authentication envelope covers opaque components without assigning their boundaries.",
+      "location": "Decoded main CPU image; five other components remain opaque",
+      "placement": "container"
+    },
+    "coverage_tables": {
+      "domain": "main",
+      "evidence": "Container presence/location and factory alternatives are not yet proved; this provisional envelope placement grants no write access. No offsets or feature anchors are claimed.",
+      "location": "Coverage table anchors: not yet located in the IC-9700 update",
+      "placement": "container"
+    },
+    "fonts": {
+      "domain": "main",
+      "evidence": "Container presence/location and factory alternatives are not yet proved; this provisional envelope placement grants no write access. No offsets or feature anchors are claimed.",
+      "location": "OEM fonts: not yet located in the IC-9700 update",
+      "placement": "container"
+    },
+    "label_text": {
+      "domain": "main",
+      "evidence": "Container presence/location and factory alternatives are not yet proved; this provisional envelope placement grants no write access. No offsets or feature anchors are claimed.",
+      "location": "Label strings: not yet located in the IC-9700 update",
+      "placement": "container"
+    },
+    "menu_tiles": {
+      "domain": "main",
+      "evidence": "Container presence/location and factory alternatives are not yet proved; this provisional envelope placement grants no write access. No offsets or feature anchors are claimed.",
+      "location": "Menu bitmaps: not yet located in the IC-9700 update",
+      "placement": "container"
+    }
+  },
+  "codec": "ic9700-rza1-v1",
+  "facts": {
+    "authentication": "Exact external whole-file MD5 and SHA-256; embedded seals and component relocation remain unproven",
+    "autokey": {
+      "iv": "0x9c",
+      "key": "0x2b",
+      "padding_ramp": 369,
+      "start": 56
+    },
+    "bootstrap_length": 65536,
+    "bootstrap_sha256": "9b44bb7c52755e430d87fb91201104eab1458fb3243de522ea31f55d780eb290",
+    "bytes_consumed": 2180593,
+    "components": {
+      "DV DSP": "1.10",
+      "FPGA Data": "1.00",
+      "FPGA Program": "1.08",
+      "Front CPU": "1.00",
+      "Main CPU": "1.50",
+      "Sub CPU": "1.00"
+    },
+    "container_sha256": "001f34f2263bddebbf4a277d675918f1d68bef4c96537461d1fc495745ba8bb5",
+    "entry": "0x20005020",
+    "evidence": "notes/ic9700-container-format.md (cold-start structural notes); machines/ic9700/notes/firmware/; private E1.50 independently decoded from the supplied autokey/LZSS specification",
+    "load_address": "0x20005000",
+    "main_length": 4215604,
+    "main_sha256": "bee593b658d7658c1267ba95a0770f0236621150d830f822910e4bd65cd5e86d",
+    "packed_length": 2180596,
+    "preserved_components": [
+      "Sub CPU",
+      "Front CPU",
+      "FPGA Program",
+      "FPGA Data",
+      "DV DSP"
+    ],
+    "stream_offset": 65544,
+    "stream_offset_basis": "autokey-decoded body (add START for absolute container offset)",
+    "version_tag": "AVSX3913 V5.43-E00"
+  },
+  "features": {},
+  "firmware": {
+    "container_md5": "6f04fd2248ba39254ed01b30b52ce36a",
+    "model": "IC-9700",
+    "version": "1.50"
+  },
+  "fwmod_table": 1,
+  "regions": [],
+  "unavailable": {
+    "fonts": "IC-9700 font locations and encoding not yet proven; building disabled pending a verified inverse encoder",
+    "gc-tx": "IC-9700 coverage anchors not yet proven; building disabled pending a verified inverse encoder",
+    "labels": "IC-9700 label anchors and encoding not yet proven; building disabled pending a verified inverse encoder",
+    "loader": "IC-9700 loader hooks and free RAM not yet proven; building disabled pending a verified inverse encoder",
+    "logo": "IC-9700 logo anchors not yet proven; building disabled pending a verified inverse encoder",
+    "menu-tiles": "IC-9700 menu asset locations and hooks not yet proven; building disabled pending a verified inverse encoder",
+    "region": "IC-9700 coverage anchors not yet proven; building disabled pending a verified inverse encoder"
+  }
+}

@@ -1,0 +1,52 @@
+# MENU > SET > SD Card > Firmware Update on stock firmware (705E140's screens; sd_update.sh
+# runs it). Coordinates are the 480x272 LCD; each step was found from the previous step's
+# screendump. ${SAVE} is where the guest's flash is saved after the restart, and ${RAM} the
+# first MiB of the main image the loader unpacked, which says which release booted.
+until 30000
+key MENU
+wait 1500
+tap 428 206          # SET
+wait 1500
+tap 450 160
+wait 1500
+tap 450 160          # page 3: Time Set, Bluetooth Set, WLAN Set, SD Card
+wait 1500
+tap 120 ${SDROW}      # SD Card (page 3 row 4; up to 1.12, row 3)
+wait 2000
+shot sd-p1
+tap 450 160
+wait 1500
+shot sd-p2
+tap ${DOWN2}         # down to page 3 (releases up to 1.12: the title bar, a no-op)
+wait 1500
+shot sd-p3
+tap 120 ${FWROW}     # Firmware Update (page 3 row 1; up to 1.12, page 2 row 4)
+wait 3000
+shot fw-1
+wait 5000
+shot fw-2
+tap 450 160          # page 2 of the warning
+wait 2000
+shot fw-3
+tap 220 244          # YES
+wait 3000
+shot fw-4
+tap 357 192          # NO: no settings backup first
+wait 3000
+shot fw-5
+tap 120 55           # the .dat (the list shows IC-705\*.dat by name)
+wait 3000
+shot fw-6
+tap 220 244 800      # YES: start updating. A 400 ms tap here was missed (run
+wait 3000            # 1122-124806-238fcb sat on this screen), so hold it and tap again:
+shot fw-7            # once updating, that spot is no longer a button.
+tap 220 244 800
+wait 2000
+shots 3000 20 upd    # checking the file, writing (BI1BIF: progress 0xA0, done 0xA6)
+# The radio restarts by itself: the updater sets 0x20380736 and switches off, and the
+# power-off sequence then resets it by watchdog instead of putting it into deep standby
+# (notes/bring-up.md, "Power"). No POWER press.
+wait 60000
+shot rebooted
+hmp pmemsave 0x18000000 0x1000000 "${SAVE}"
+hmp pmemsave 0x20005000 0x100000 "${RAM}"

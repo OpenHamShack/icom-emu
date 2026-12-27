@@ -1,0 +1,36 @@
+{
+  "default": "off",
+  "firmware": [
+    {
+      "container_md5": "ea3684aab258ad2fe72318f71e0a1977",
+      "model": "IC-7300",
+      "version": "1.42"
+    }
+  ],
+  "fwmod": 1,
+  "generator": {
+    "name": "region",
+    "params": {
+      "region": "tpe"
+    },
+    "version": 1
+  },
+  "group": "region",
+  "id": "region-tpe",
+  "ops": [
+    {
+      "addr": "0x2003bb88",
+      "expect": "f84f2de90000a0e300008de50140a0e3547c9fe5",
+      "new": "681c9fe5ed0e01e3010040e3000081e51eff2fe1",
+      "note": "diode_matrix_scan: store 0x011eed instead of scanning",
+      "op": "replace_bytes",
+      "space": "body"
+    }
+  ],
+  "restricted": false,
+  "summary": "Transmit band plan of the TPE version (#07, region code 5): channelised 80 m and 6 m, 30 m 10.130-10.150; no 4 m. Overrides the configuration diode scan with that version's diodes (0x011eed).",
+  "title": "Band plan: TPE (#07)",
+  "warnings": [
+    "Choose the region your licence covers. Transmitting outside your licence is illegal and is the operator's responsibility. This makes the radio use another market version's transmit band plan; receive is unchanged (0.03-74.8 MHz on every version)."
+  ]
+}

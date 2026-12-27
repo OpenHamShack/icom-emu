@@ -1,0 +1,20 @@
+# Forum claim 16 (DF3FX): "the ICAP decoders stop after some hours". FT8 on SQ6EMM v14 as in
+# ft8.txt, with the test recording looping on the 15 s grid for SHOTS x 10 minutes of guest time;
+# a screendump every 10 minutes, and FT8.APP's own log on the card (copied home by
+# app_demo.sh) gives the time of the last decode.
+until 20000
+tap 43 39            # mode button
+wait 1500
+tap 238 192          # RTTY
+wait 1500
+tap 43 39
+wait 1500
+tap 238 192          # RTTY-R
+wait 1500
+tap 43 39
+wait 1500
+tap 238 192          # FT8
+wait 4000
+shot ft8-mode
+af-on-period file:${WAV} 15
+shots 600000 ${SHOTS} ft8long

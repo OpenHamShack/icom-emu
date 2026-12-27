@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name=color-scheme content="light dark">
+<title>IC-7300 Emulator</title>
+<!-- Relative URLs only: the page may be served under a path prefix. -->
+<link rel=stylesheet href="style.css">
+</head><body>
+<!--
+  The front panel, laid out as the IC-7300's (basic manual p. 1-2, 1-3): POWER, TRANSMIT,
+  TUNER and VOX/BK-IN down the left with AF/RF-SQL below them; MENU to SPEECH/LOCK under the
+  screen; TWIN PBT and MULTI with their keys top right, MAIN DIAL below them, and M-CH, MPAD,
+  V/M, CLEAR down the right edge. style.css arranges the same blocks as one column on a phone.
+  Every key is a data-key button named as fp.py's KEYS; app.js wires them all the same way.
+-->
+<header id=bar>
+  <span id=s-tx class=chip title="TX/RX indicator">RX</span>
+  <span id=s-power class=chip>…</span>
+  <span id=s-rf class=chip hidden></span>
+  <span id=s-audio class=chip hidden></span>
+  <span id=s-speed class=chip hidden title="How fast the radio's own clock runs (100% = real time)"></span>
+  <span id=s-net class=chip hidden></span>
+</header>
+
+<main id=radio>
+  <section id=left class=keys aria-label="Left keys">
+    <button id=power class="key power" title="Hold to switch on, or for 2 s to switch off">POWER</button>
+    <button class="key ptt" data-ptt title="Hold to transmit (TRANSMIT on the radio toggles; here it is held, for safety)">TRANSMIT</button>
+    <button class=key data-key="TUNER">TUNER</button>
+    <button class=key data-key="VOX/BK-IN">VOX/BK-IN</button>
+  </section>
+
+  <section id=lcdwrap>
+    <img id=lcd alt="Emulated IC-7300 screen">
+    <div id=lcdoff hidden>Radio off · hold POWER</div>
+  </section>
+
+  <section id=below class=keys aria-label="Keys below the screen">
+    <button class=key data-key="MENU">MENU</button>
+    <button class=key data-key="FUNCTION">FUNCTION</button>
+    <button class=key data-key="M.SCOPE">M.SCOPE</button>
+    <button class=key data-key="QUICK">QUICK</button>
+    <button class=key data-key="EXIT">EXIT</button>
+    <button class=key data-key="AUTO TUNE">AUTO TUNE</button>
+    <button class=key data-key="SPEECH/LOCK">SPEECH/LOCK</button>
+  </section>
+
+  <section id=k-af class=knobbox>
+    <div class=knob data-rings="af:pot,rfsql:pot" aria-label="AF (inner) and RF/SQL (outer)"></div>
+    <div class=ringpick><button data-pick=af aria-pressed=true>AF</button><button data-pick=rfsql aria-pressed=false>RF/SQL</button></div>
+    <div class=ringpick><button data-step=-1>−</button><button data-step=1>+</button></div>
+  </section>
+
+  <section id=k-pbt class=knobbox>
+    <div class=knob data-rings="pbt-in:rel,pbt-out:rel" aria-label="TWIN PBT (inner and outer)"></div>
+    <div class=ringpick><button data-pick=pbt-in aria-pressed=true>PBT in</button><button data-pick=pbt-out aria-pressed=false>out</button></div>
+    <div class=ringpick><button data-step=-1>−</button><button data-step=1>+</button></div>
+    <button class="key small" data-key="PBT-CLR" title="Hold 1 s to clear">PBT CLR</button>
+  </section>
+
+  <section id=k-multi class=knobbox>
+    <div class=knob data-rings="multi:rel" aria-label="MULTI"></div>
+    <div class=ringpick><button data-step=-1>−</button><span>MULTI</span><button data-step=1>+</button></div>
+    <button class="key small" data-key="MULTI" title="The knob's push">MULTI push</button>
+  </section>
+
+  <section id=right class=keys aria-label="Keys around TWIN PBT and MULTI">
+    <button class=key data-key="P.AMP/ATT">P.AMP/ATT</button>
+    <button class=key data-key="NB">NB</button>
+    <button class=key data-key="NOTCH">NOTCH</button>
+    <button class=key data-key="NR">NR</button>
+    <button class=key data-key="XFC">XFC</button>
+    <button class=key data-key="SPLIT">SPLIT</button>
+    <button class=key data-key="RIT">RIT</button>
+    <button class=key data-key="ΔTX">ΔTX</button>
+    <button class=key data-key="A/B">A/B</button>
+  </section>
+
+  <section id=edge class=keys aria-label="Right edge keys">
+    <button class=key data-key="M-CH UP">M-CH ▲</button>
+    <button class=key data-key="M-CH DN">M-CH ▼</button>
+    <button class=key data-key="MPAD">MPAD</button>
+    <button class=key data-key="V/M">V/M</button>
+    <button class=key data-key="CLEAR">CLEAR</button>
+  </section>
+
+  <section id=k-dial class=knobbox>
+    <div class="knob dial" data-rings="dial:rel" aria-label="MAIN DIAL"></div>
+    <div class=ringpick><button data-step=-100>«</button><button data-step=-10>‹</button><span>MAIN DIAL</span><button data-step=10>›</button><button data-step=100>»</button></div>
+  </section>
+</main>
+
+<section id=station>
+  <div class=panel id=p-tx>
+    <h2>Transmit</h2>
+    <button id=ptt class="ptt big" data-ptt>Hold to talk</button>
+    <div id=meters class=meters></div>
+    <div class=line>
+      <button id=mic class=toggle aria-pressed=false>Mic</button>
+      <label>Level<input id=miclevel type=range min=0 max=200 value=100></label>
+      <meter id=micvu min=0 max=1 value=0></meter>
+    </div>
+    <div class=line>
+      <button id=txlisten class=toggle aria-pressed=false>Hear TX audio</button>
+      <span id=txsnd class=dim></span>
+    </div>
+    <div class=line><label>Antenna SWR <output id=swrv>1.0</output><input id=swr type=range min=1 max=5 step=0.1 value=1></label></div>
+    <p id=micnote class=dim hidden></p>
+  </div>
+
+  <div class=panel id=p-rx>
+    <h2>Receive</h2>
+    <div class=line><button id=sound class=toggle aria-pressed=false>Sound</button><span id=snd class=dim></span></div>
+    <div class=line><label>Test signal<select id=rx></select></label></div>
+    <div id=rfbox>
+      <div class=line><label>RF source<select id=rfsel></select></label></div>
+      <div class=line id=rfcustom hidden><input id=rfhost placeholder="kiwi host:port" autocomplete=off autocapitalize=off spellcheck=false><button id=rfgo>Use</button></div>
+      <p id=rfstatus class=dim></p>
+    </div>
+  </div>
+
+  <div class=panel id=p-extra>
+    <h2>Microphone and keypad keys</h2>
+    <div class=keys>
+      <button class=key data-key="MIC UP">MIC ▲</button>
+      <button class=key data-key="MIC DN">MIC ▼</button>
+      <button class=key data-key="EXT1">EXT 1</button>
+      <button class=key data-key="EXT2">EXT 2</button>
+      <button class=key data-key="EXT3">EXT 3</button>
+      <button class=key data-key="EXT4">EXT 4</button>
+    </div>
+    <p class=dim>EXT 1-4 are the external keypad's memory keys; the radio acts on them only when SET &gt; Connectors &gt; External Keypad enables them.</p>
+  </div>
+
+  <p class="dim help">Touch the screen to touch the LCD; the mouse wheel over it, or over a knob, turns that knob. Hold a key for a long press: the bar under it fills over a second. Drag a knob round to turn it.</p>
+</section>
+<script src="app.js"></script>
+</body></html>

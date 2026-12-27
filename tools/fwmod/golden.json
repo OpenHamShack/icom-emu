@@ -1,0 +1,19 @@
+{
+ "G1 lzss(synthetic) len/md5": "28424 -> 4200 eb21e681b7c9e66b711e70c09f049afd",
+ "G2 mask(synthetic, 20 high)": "47x20 8d80a110fe699c3907d51d0f68e15c99",
+ "G3 mask(synthetic, 100 high, max 120 wide)": "120x51 e6c0d5f6705e769f239d26ebdda479e0",
+ "G4 lzss(1.42 body)": "3738392 -> 1464385 557d07ca928e4209f4de07c031036a47",
+ "G5 mask(gm4bri.png)": "235x44 e6cc9893bb63f1cbb25d7ad7d371763d",
+ "G6 recipe region-eur": "505d4e1c2af222c9ab664983c0ea47e2",
+ "G6 recipe region-usa": "225d75f61dc311ff71a9d24cee5f4a9d",
+ "G6 recipe gc-tx": "694693af9660390a02ebfe56e3a4bacc",
+ "G6 recipe labels": "c7c15bf37f2b7a26605328ced96c8dd8",
+ "G6 recipe logo": "b2643553c5015e0bfe31bb1b9b49bf28",
+ "G6 recipe logo-noring": "86c2878f89a92a7d0f3cd6c7fca71cc3",
+ "G7 build region-eur": "8fb5b71338ffa158acb63415f734f9d7 body bf962cc698170efab9ac4aa005fd5a33",
+ "G7 build gc-tx": "5e448bb4ba44f4721a8776578d160f17 body 826e0c67dee969cc969bf3de7408750f",
+ "G7 build labels": "2daafb79a782a67ae8c149ead7adfef8 body 00dd35572e0e48a61c51f79e3f166faf",
+ "G7 build logo": "727bb57e9e322f0cfe2ec62fcfc0d457 body 0c155c76de533cd234387228b0f8a8de",
+ "G7 build logo-noring": "ec14ea085e0f84534a83e80ee55ae063 body 7b3d9d0a061e4897a4f81412e807b030",
+ "G7 build usa+gc-tx+labels+logo": "60d9ea3fc3cafc1593d036d24dd7a333 body 43a19fade887820257288011f74baa25"
+}

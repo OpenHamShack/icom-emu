@@ -1,0 +1,15 @@
+# Forum claim 8, part 1: change TRV1 in RAM (RF and IF words of SQ6EMM's table at
+# ${TRVTAB}; the record he keeps in EEPROM at 0x3E000 is built from it), let his saver see
+# it, then switch off with POWER (the stock flush path) or not at all (${OFF} = 1 ms: the run
+# just ends, like pulling the battery). The EEPROM is a file (machine property "eeprom").
+until 40000
+hmp xp /20wx 0x202f716c
+hmp xp /16wx ${TRVTAB}
+poke ${TRVTAB} ${TRV1}
+wait ${SETTLE}
+hmp xp /20wx 0x202f716c
+hmp xp /20wx 0x2037554c
+shot after-poke
+qom /machine power-press ${OFF}
+wait 15000
+shot off

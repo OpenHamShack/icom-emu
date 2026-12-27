@@ -1,0 +1,43 @@
+# APRS receive on SQ6EMM 20261119v14. MENU page 2 > GPS > GPS TX Mode = APRS makes the loader
+# run the bundled APRS.APP; FM mode; then the AFSK recording from make_aprs_wav.py
+# (--set WAV=path) plays as received audio. Heard stations should reach RX History (MENU
+# page 2 > CD) and Apps\APRS.LOG. Run with --gps so the radio has a position.
+until 20000
+key MENU
+wait 1500
+tap 275 243          # page 2
+wait 1500
+tap 145 185          # GPS
+wait 2000
+tap 120 240          # GPS Position
+wait 2000
+shot gps-position
+tap 450 240          # back (the EXIT key is not taken on these list screens)
+wait 1500
+tap 120 115          # GPS TX Mode
+wait 2000
+shot gps-tx-mode
+tap 120 240          # APRS, the fourth choice (OFF, D-PRS, NMEA, APRS)
+wait 2000
+shot gps-tx-mode-set
+tap 450 240          # back to GPS
+wait 1500
+shot gps-after
+tap 450 240          # back to MENU
+wait 1500
+tap 435 243          # MENU's back: the main screen
+wait 1500
+tap 43 39            # mode button
+wait 1500
+tap 52 241           # FM
+wait 3000
+shot fm
+af file:${WAV}
+shots 10000 6 rx
+key MENU
+wait 1500
+tap 275 243          # page 2
+wait 1500
+tap 240 90           # CD (call record / RX History)
+wait 2500
+shot rx-history

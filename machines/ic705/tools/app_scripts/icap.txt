@@ -1,0 +1,21 @@
+# Where an ICAP app lands in memory (IU2FRL's claim: load address 0x20831000, at most
+# 0x14000 bytes). Choosing FT8 in the mode panel starts FT8.APP (as in ft8.txt); the monitor
+# then prints memory at and around 0x20831000, to compare with the app file's bytes.
+until 20000
+tap 43 39            # mode button
+wait 1500
+tap 238 192          # RTTY
+wait 1500
+tap 43 39
+wait 1500
+tap 238 192          # RTTY-R
+wait 1500
+tap 43 39
+wait 1500
+tap 238 192          # FT8: FT8.APP starts
+wait 6000
+shot ft8-mode
+hmp xp /8wx 0x20830ff0
+hmp xp /32wx 0x20831000
+hmp xp /8wx 0x20844ff0
+hmp xp /8wx 0x20845000

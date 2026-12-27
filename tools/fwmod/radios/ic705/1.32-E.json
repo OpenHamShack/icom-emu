@@ -1,0 +1,223 @@
+{
+  "fwmod_table": 1,
+  "firmware": {
+    "model": "IC-705",
+    "version": "1.32-E",
+    "container_md5": "febff7610bf908c7f40f28a5ebf2d0b8"
+  },
+  "codec": "ic705-feedback-lzss-v1",
+  "facts": {
+    "body": {
+      "length": 3637568,
+      "md5": "5b26365240f9bbd59c1db1a8ebc8ad11",
+      "addr": "0x20005000"
+    },
+    "header": {
+      "fields": [
+        {
+          "name": "hdr0",
+          "length": 8,
+          "md5": "acc77ec7fc7c9c789a996fd66b16a15e",
+          "offset": 4
+        },
+        {
+          "name": "hdr1",
+          "length": 8,
+          "md5": "51e60afff250d030aacc3f7234f9154a",
+          "offset": 12
+        },
+        {
+          "name": "subcpu",
+          "length": 8,
+          "md5": "818b13bdfe65f475a7c949b3c5b265e7",
+          "offset": 20
+        },
+        {
+          "name": "dvdsp",
+          "length": 4,
+          "md5": "c0cb9d6332204d92465b906ffd029706",
+          "offset": 28
+        },
+        {
+          "name": "dsp0",
+          "length": 4,
+          "md5": "593dc09207fef6b89479d8f429fa85dd",
+          "offset": 32
+        },
+        {
+          "name": "dsp2",
+          "length": 4,
+          "md5": "5948d76c6cafa1cd6031cff12b0701db",
+          "offset": 36
+        },
+        {
+          "name": "dsp1",
+          "length": 4,
+          "md5": "5948d76c6cafa1cd6031cff12b0701db",
+          "offset": 40
+        }
+      ],
+      "length": 100,
+      "md5": "2bb44ee53e29ab046917f4b3107840f3",
+      "offset": 0
+    },
+    "ej_lock": {
+      "checks": [
+        {
+          "length": 16,
+          "md5": "c353d63fbe42184391a46ab8caaba8b3",
+          "addr": "0x20005040"
+        },
+        {
+          "length": 16,
+          "md5": "fe0667816e6d982d51793d9da2011d6c",
+          "addr": "0x2002f398"
+        }
+      ],
+      "pointer": {
+        "addr": "0x2002f3ac",
+        "length": 4,
+        "target": "0x20005040"
+      },
+      "comparison": "Two ARM PC-relative LDR consumers reference the image-code pointer; two ADR consumers address the distinct fixed code. Locations measured and disassembled independently for this release.",
+      "pointer_loads": [
+        "0x2002f2dc",
+        "0x2002f2f8"
+      ],
+      "fixed_address_loads": [
+        "0x2002f2c8",
+        "0x2002f300"
+      ]
+    },
+    "protected_main": [
+      {
+        "name": "bootstrap",
+        "length": 16384,
+        "md5": "1859caf9fed8f876417a6341865857dc",
+        "offset": 0
+      },
+      {
+        "name": "loader",
+        "length": 49152,
+        "md5": "a0ae78dc724dabb759439eca2ac57d29",
+        "offset": 16384
+      },
+      {
+        "name": "embedded-subcpu",
+        "length": 36864,
+        "md5": "353953dc02cd03bbb4e18cc7c6cd4fa8",
+        "offset": 2498560
+      },
+      {
+        "name": "graphics",
+        "length": 3690496,
+        "md5": "71b26c1037094020cebbc61264005db1",
+        "offset": 2535424
+      },
+      {
+        "name": "constant-region",
+        "length": 3932160,
+        "md5": "db0072a79d3e96d4801cfe76d4951572",
+        "offset": 6291456
+      }
+    ],
+    "build_tag": {
+      "header_field": "hdr0",
+      "length": 16,
+      "md5": "5f0741822ce9e93f70f3891e236289cf",
+      "addr": "0x20005050"
+    },
+    "release_literals": [
+      {
+        "length": 4,
+        "md5": "3bea26eaf1eae7d19e82202a00759d8e",
+        "addr": "0x2010ee70"
+      },
+      {
+        "length": 4,
+        "md5": "3bea26eaf1eae7d19e82202a00759d8e",
+        "addr": "0x20350984"
+      },
+      {
+        "length": 4,
+        "md5": "3bea26eaf1eae7d19e82202a00759d8e",
+        "addr": "0x203509f4"
+      },
+      {
+        "length": 4,
+        "md5": "3bea26eaf1eae7d19e82202a00759d8e",
+        "addr": "0x20350aa4"
+      },
+      {
+        "length": 4,
+        "md5": "3bea26eaf1eae7d19e82202a00759d8e",
+        "addr": "0x20350af0"
+      }
+    ],
+    "stock_repack": {
+      "length": 12279020,
+      "md5": "b922d07ba6e263193e76a73d56778a39"
+    }
+  },
+  "regions": [],
+  "assets": {
+    "boot_logo": {
+      "placement": "container",
+      "domain": "main",
+      "location": "main-domain graphics 0x26b000-0x5effff; individual splash header/pointer unproved",
+      "evidence": "machines/ic705/notes/firmware-versions-diff.md \u00a71-2; machines/ic705/tools/build_flash.py flash_image: updater main domain maps slot A/B plus constant region. Graphics placement is established; this does not establish a particular bitmap header."
+    },
+    "menu_tiles": {
+      "placement": "container",
+      "domain": "main",
+      "location": "main-domain graphics 0x26b000-0x5effff and main CPU UI descriptors; individual tile pointers unproved",
+      "evidence": "machines/ic705/notes/firmware-versions-diff.md \u00a71-2; machines/ic705/tools/build_flash.py flash_image: updater main domain maps slot A/B plus constant region. Graphics region only; no individual tile descriptor is claimed."
+    },
+    "fonts": {
+      "placement": "container",
+      "domain": "main",
+      "location": "main-domain TrueType records at 0x600000 and 0x9a2588 (flash 0xc00000 and 0xfa2588)",
+      "evidence": "machines/ic705/notes/firmware-versions-diff.md \u00a71-2; machines/ic705/tools/build_flash.py flash_image: updater main domain maps slot A/B plus constant region. Font reads at 0x18c00000/0x18fa2588 documented in build_flash.py."
+    },
+    "label_text": {
+      "placement": "container",
+      "domain": "main",
+      "location": "main CPU image UI strings/tables",
+      "evidence": "machines/ic705/notes/firmware-versions-diff.md \u00a71-2; machines/ic705/tools/build_flash.py flash_image: updater main domain maps slot A/B plus constant region. Main image string and table references; renderer-width/encoding limits unproved.",
+      "space": "body"
+    },
+    "coverage_tables": {
+      "placement": "container",
+      "domain": "main",
+      "location": "main CPU TX/RX coverage tables; per-release destination consumers unproved",
+      "evidence": "Main CPU image placement; E140 addresses and destination mappings are not transferred to this release.",
+      "space": "body"
+    },
+    "code": [
+      {
+        "placement": "container",
+        "domain": "main",
+        "location": "main CPU LZSS image at main-domain 0x10000, load address 0x20005000",
+        "evidence": "machines/ic705/notes/firmware-versions-diff.md \u00a71-2; machines/ic705/tools/build_flash.py flash_image: updater main domain maps slot A/B plus constant region. Bootstrap establishes the load address; independent LZSS decode agrees.",
+        "space": "body"
+      },
+      {
+        "placement": "container",
+        "domain": "subcpu",
+        "location": "STM32L051 sub CPU aux1+aux2 sealed domain; duplicate compressed streams at main-domain 0x262010/0x263000",
+        "evidence": "byof/ic705_decode.py compares the embedded streams with the continuously descrambled aux1+aux2 group and decodes to 0x380/0x10000 bytes."
+      }
+    ]
+  },
+  "features": {},
+  "unavailable": {
+    "region": "The IC-705 has no diode matrix. The factory destination/language record is absent from blank EEPROMs; which record byte selects each TX edge table has not been traced. No destination mapping or selector override is proved.",
+    "gc-tx": "No TX edge replacement strategy/consumer proof is complete. Any future out-of-band TX recipe must be restricted true, default off, and byte-tested only; never run it in the emulator.",
+    "labels": "Pointer-text record layout, encoding and pixel-width limits of the TrueType renderer are not proved. No relocation recipe or writable graphics space is enabled.",
+    "logo": "The graphics region is in the main seal, but a unique splash header, pixel format and consumer pointer have not been proved. Raw graphics remain protected.",
+    "loader": "No MIT IC-705 SDK loader and proved entry-point hooks exist in this repository.",
+    "menu-tiles": "No IC-705 SDK loader/menu hooks exist; individual OEM bitmap descriptors are unproved.",
+    "fonts": "TrueType fonts are in the main domain, but no font replacement format and renderer checks are proved; constant region remains protected.",
+    "free-ram": "No marker sweep for this whole-file MD5 has passed on the build host; no RAM growth is permitted. Run the per-release stock/repack and encoded-marker matrix before adding a region."
+  }
+}

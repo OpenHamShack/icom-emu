@@ -1,0 +1,108 @@
+# SQ6EMM's transverter mode, second pass (forum claims 4 and 6): TRV1 set and made active as
+# in trv_civ.txt, then the dial's 10 Hz steps across a kHz boundary (IF 432.040.97 MHz, RF
+# 2400.040.97), and 100 Hz steps across one by 05 in IF terms; 03 and the screen after each.
+# TRV1 is set from its menu (RF 2400000 kHz, IF 432000 kHz), the VFO is put in its IF band,
+# TRV1 is made active, and then: the dial's 10 Hz steps across a kHz boundary (claim 4), 05
+# in 5- and 6-byte forms and the 00 transceive command (claim 5), 03 at four RF values set
+# by writing TRV1's RF/IF words at ${TRVTAB} (claims 6 and 7). Every CI-V reply is printed;
+# screendumps go to the run directory.
+until 35000
+civ 050000003204 800
+civ 03 800
+# MENU > SET > page 4 > Transverter > TRV1
+key MENU
+wait 1500
+tap 428 206
+wait 1500
+tap 450 160
+wait 1200
+tap 450 160
+wait 1200
+tap 450 160
+wait 1500
+tap 120 117          # Transverter
+wait 2000
+shot trv-list-fresh
+tap 120 117          # TRV1
+wait 2000
+shot trv1-fresh
+hmp xp /16wx ${TRVTAB}
+tap 120 55           # RF (kHz): keypad
+wait 1500
+tap 153 92           # 2
+tap 52 142           # 4
+tap 153 243          # 0
+tap 153 243
+tap 153 243
+tap 153 243
+tap 153 243
+wait 500
+shot rf-typed
+tap 441 193          # ENT
+wait 1500
+tap 120 117          # IF (kHz)
+wait 1500
+tap 52 142           # 4
+tap 254 92           # 3
+tap 153 92           # 2
+tap 153 243
+tap 153 243
+tap 153 243
+wait 500
+tap 441 193          # ENT
+wait 1500
+shot trv1-set
+hmp xp /16wx ${TRVTAB}
+tap 450 240          # back to the Transverter list
+wait 1500
+tap 200 55           # Active
+wait 1500
+tap 120 117          # TRV1
+wait 1500
+shot trv-active
+key EXIT
+wait 800
+key EXIT
+wait 800
+key EXIT
+wait 1500
+shot main-trv1
+civ 03 800
+# 10 Hz dial steps from IF 432.040.970 across 432.041.000
+civ 057009043204 800
+wait 800
+shot c10-0
+civ 03 800
+qom /machine dial 1
+wait 800
+shot c10-1
+civ 03 800
+qom /machine dial 1
+wait 800
+shot c10-2
+civ 03 800
+qom /machine dial 1
+wait 800
+shot c10-3
+civ 03 800
+qom /machine dial 1
+wait 800
+shot c10-4
+civ 03 800
+# 100 Hz steps set by 05 (IF terms): .040.80, .040.90, .041.00, .041.10
+civ 050008043204 800
+wait 800
+shot c100-080
+civ 03 800
+civ 050009043204 800
+wait 800
+shot c100-090
+civ 03 800
+civ 050010043204 800
+wait 800
+shot c100-100
+civ 03 800
+civ 050011043204 800
+wait 800
+shot c100-110
+civ 03 800

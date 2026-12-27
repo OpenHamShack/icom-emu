@@ -1,0 +1,43 @@
+# SAT.app (Podly27, MIT) on SQ6EMM 20261119v8. The card carries AUTORUN.CFG naming SAT.APP
+# (and the app's header has the autostart flag), so the loader starts it about 15 s after
+# boot and it takes over VFO A/B: FM, SPLIT, the downlink with Doppler on A, the uplink on B,
+# "RX: <sat> m:ss" under the frequency. Then MENU > SET > (page 4) Apps > SAT.APP brings up
+# its own window (position, AZ/EL, range). Run with --gps (SAT needs a fix) and an --rtc
+# inside a predicted pass; notes/apps.md. Coordinates are the 480x272 LCD.
+until 40000
+civ 2300            # read-only GPS position/time from the firmware, not the QOM inputs
+shot tracking-start
+shots 20000 3 tracking
+key MENU
+wait 1500
+shot menu
+tap 428 206          # SET
+wait 1500
+tap 450 160          # down arrow, three times: page 4 (Others, Transverter, Apps)
+wait 1500
+tap 450 160
+wait 1500
+tap 450 160
+wait 1500
+shot set-p4
+tap 120 180          # Apps
+wait 2000
+shot apps
+tap 120 117          # SAT.APP, the first app in the list
+wait 3000
+shots 15000 6 sat-window
+tap 120 260         # hide the app; leave it tracking
+key EXIT            # Apps -> SET -> MENU -> main screen
+key EXIT
+key EXIT
+key EXIT
+key MENU
+wait 1000
+tap 275 243         # MENU page 2
+wait 1000
+tap 145 185         # GPS
+wait 1000
+tap 120 240         # GPS Position
+wait 1500
+shot gps-position
+civ 2300

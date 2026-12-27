@@ -1,0 +1,5 @@
+# Does the radio's clock run? Status-bar clock at 30 s and 75 s of guest time.
+until 30000
+shot clock-30
+until 75000
+shot clock-75

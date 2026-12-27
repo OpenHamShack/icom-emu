@@ -1,0 +1,21 @@
+# FT8 decode on SQ6EMM 20261119v14. The mode panel closes on every choice, and pressing RTTY
+# while already in RTTY steps RTTY -> RTTY-R -> FT8 -> JT4 ...; choosing FT8 starts FT8.APP and
+# opens the FT8 DECODE screen. The test recording from make_ft8_wav.py (--set WAV=path) then
+# starts on a 15 s boundary of the radio clock. Coordinates are the 480x272 LCD.
+until 20000
+shot main
+tap 43 39            # mode button
+wait 1500
+tap 238 192          # RTTY
+wait 1500
+tap 43 39
+wait 1500
+tap 238 192          # RTTY-R
+wait 1500
+tap 43 39
+wait 1500
+tap 238 192          # FT8
+wait 4000
+shot ft8-mode
+af-on-period file:${WAV} 15
+shots 15000 7 ft8

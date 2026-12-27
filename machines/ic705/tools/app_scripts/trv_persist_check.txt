@@ -1,0 +1,7 @@
+# Forum claim 8, part 2: a cold start on the EEPROM file part 1 left. SQ6EMM's loader
+# (0x202f7000) reads 0x70 bytes from EEPROM 0x3E000 after the stock settings load; the RF and
+# IF words it restores land in ${TRVTAB}.
+until 40000
+hmp xp /20wx 0x202f716c
+hmp xp /16wx ${TRVTAB}
+shot main

@@ -1,0 +1,13 @@
+# Reproducible init data and local Quartus/adapter outputs.
+init_w*.hex
+truth_w*.json
+grid*.json
+*.summary.json
+run_w*/
+output_w*/
+db/
+incremental_db/
+*.qws
+*.qdf
+*.qsf.bak
+*.qpf.bak

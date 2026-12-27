@@ -1,0 +1,707 @@
+{
+  "version": "1.41",
+  "container_md5": "4baa582470d6e188a43319855cc82560",
+  "body_md5": "711ea35c040896ad406e3e182454b0c7",
+  "catalog_index": 2177,
+  "addresses": {
+    "AUDIO_CALL_SITE": {
+      "value": "0x200602e0",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200606d8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "BODY_BASE": {
+      "value": "0x20005000",
+      "anchor": "container decompressed body load address (base-loader contract)"
+    },
+    "CATALOG_BASE": {
+      "value": "0x2018e55c",
+      "anchor": "find_menu_tables: g_settings_item_catalog: record whose en is \"Firmware Update\", index 18"
+    },
+    "COMMAND_TABLE": {
+      "value": "0x2018d1f4",
+      "anchor": "find_menu_tables: g_system_command_table: {id, handler} records with ids counting up"
+    },
+    "FUNCTION_DRAW_CALL_SITE": {
+      "value": "0x2007ffcc",
+      "anchor": "find_menu_tables: screen-draw switch: bl function_screen_draw: "
+    },
+    "FUNCTION_HANDLERS_0": {
+      "value": "0x20030c04",
+      "anchor": "g_system_command_table[0x4d].handler; FUNCTION slot 0"
+    },
+    "FUNCTION_HANDLERS_1": {
+      "value": "0x20030d50",
+      "anchor": "g_system_command_table[0x4e].handler; FUNCTION slot 1"
+    },
+    "FUNCTION_HANDLERS_2": {
+      "value": "0x20031f44",
+      "anchor": "g_system_command_table[0x34].handler; FUNCTION slot 2"
+    },
+    "FUNCTION_HANDLERS_3": {
+      "value": "0x2003079c",
+      "anchor": "g_system_command_table[0x24].handler; FUNCTION slot 3"
+    },
+    "FUNCTION_HANDLERS_4": {
+      "value": "0x200305e0",
+      "anchor": "g_system_command_table[0x26].handler; FUNCTION slot 4"
+    },
+    "FUNCTION_HANDLERS_5": {
+      "value": "0x20030c78",
+      "anchor": "g_system_command_table[0x53].handler; FUNCTION slot 5"
+    },
+    "FUNCTION_HANDLERS_6": {
+      "value": "0x20030f14",
+      "anchor": "g_system_command_table[0x8].handler; FUNCTION slot 6"
+    },
+    "FUNCTION_HANDLERS_7": {
+      "value": "0x20031070",
+      "anchor": "g_system_command_table[0x50].handler; FUNCTION slot 7"
+    },
+    "FUNCTION_HANDLERS_8": {
+      "value": "0x20031164",
+      "anchor": "g_system_command_table[0x51].handler; FUNCTION slot 8"
+    },
+    "FUNCTION_HANDLERS_9": {
+      "value": "0x2003033c",
+      "anchor": "g_system_command_table[0xb].handler; FUNCTION slot 9"
+    },
+    "FUNCTION_ZONE_ENTRY": {
+      "value": "0x2019ccec",
+      "anchor": "unique {FUNCTION_ZONE_LIST,11} registry entry"
+    },
+    "FUNCTION_ZONE_LIST": {
+      "value": "0x2019dafc",
+      "anchor": "unique pointer list to eleven FUNCTION rectangles starting {0xf5,7,96,33,122}"
+    },
+    "FUNCTION_ZONE_RECTS_0": {
+      "value": "0x2019c4ae",
+      "anchor": "FUNCTION_ZONE_LIST[0], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_1": {
+      "value": "0x2019c4b8",
+      "anchor": "FUNCTION_ZONE_LIST[1], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_10": {
+      "value": "0x2019c512",
+      "anchor": "FUNCTION_ZONE_LIST[10], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_2": {
+      "value": "0x2019c4c2",
+      "anchor": "FUNCTION_ZONE_LIST[2], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_3": {
+      "value": "0x2019c4cc",
+      "anchor": "FUNCTION_ZONE_LIST[3], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_4": {
+      "value": "0x2019c4d6",
+      "anchor": "FUNCTION_ZONE_LIST[4], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_5": {
+      "value": "0x2019c4e0",
+      "anchor": "FUNCTION_ZONE_LIST[5], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_6": {
+      "value": "0x2019c4ea",
+      "anchor": "FUNCTION_ZONE_LIST[6], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_7": {
+      "value": "0x2019c4f4",
+      "anchor": "FUNCTION_ZONE_LIST[7], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_8": {
+      "value": "0x2019c4fe",
+      "anchor": "FUNCTION_ZONE_LIST[8], contiguous ten-byte rectangle"
+    },
+    "FUNCTION_ZONE_RECTS_9": {
+      "value": "0x2019c508",
+      "anchor": "FUNCTION_ZONE_LIST[9], contiguous ten-byte rectangle"
+    },
+    "FW_PLACEHOLDER_ACTION": {
+      "value": "0x20041850",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20041b48, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "FW_PLACEHOLDER_QUERY": {
+      "value": "0x20041854",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20041b4c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "FW_POCV_RF_POWER_LOAD": {
+      "value": "0x200201c4",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20020450, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "FW_STOCK_DABT": {
+      "value": "0x20005178",
+      "anchor": "handler read from VECTOR_DABT"
+    },
+    "FW_STOCK_PABT": {
+      "value": "0x20005140",
+      "anchor": "handler read from VECTOR_PABT"
+    },
+    "FW_VECTOR_DABT_LITERAL": {
+      "value": "0x20005030",
+      "anchor": "A32 VBAR + 0x30, validated ldr pc vector"
+    },
+    "FW_VECTOR_PABT_LITERAL": {
+      "value": "0x2000502c",
+      "anchor": "A32 VBAR + 0x2c, validated ldr pc vector"
+    },
+    "FW_VOICE_TXR_PUSH_SITE": {
+      "value": "0x20066eb4",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20067514, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "GAP_END": {
+      "value": "0x201990e0",
+      "anchor": "find_menu_tables: padding gap end: 372 bytes: the zero run, cut at the first address any word in the image points at"
+    },
+    "IDLE_CALL_SITE": {
+      "value": "0x20052b7c",
+      "anchor": "only BL to fw_civ_tx_pump in input-call idle loop; exact unique normalized A32 window at traced 1.42 0x20011384, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "INPUT_CALL_SITE": {
+      "value": "0x20052b3c",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20052f24, 8 words before/8 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "LOADER_ADDR": {
+      "value": "0x20600000",
+      "anchor": "SDK ABI loader block, hb/abi.h and loader.ld"
+    },
+    "MENU_DOT_ENTRY": {
+      "value": "0x2018d3b4",
+      "anchor": "g_system_command_table[0x38]"
+    },
+    "MENU_DOT_HANDLER_ORIG": {
+      "value": "0x200343a8",
+      "anchor": "g_system_command_table[0x38].handler"
+    },
+    "MENU_DRAW_CALL_SITE": {
+      "value": "0x2007ffb8",
+      "anchor": "find_menu_tables: screen-draw switch: bl menu_screen_draw: its only caller"
+    },
+    "MENU_TILE_ENTRY": {
+      "value": "0x2018d3ac",
+      "anchor": "g_system_command_table[0x37]"
+    },
+    "MENU_TILE_HANDLER_ORIG": {
+      "value": "0x20034284",
+      "anchor": "find_menu_tables: menu tile handler (command 0x37): g_system_command_table[0x37]"
+    },
+    "NEW_CATALOG_RECORD": {
+      "value": "0x20198f70",
+      "anchor": "g_settings_item_catalog + 0xaa14; reserved catalog slots and 9-word row list"
+    },
+    "NEW_LABEL_ADDR": {
+      "value": "0x201990c0",
+      "anchor": "g_settings_item_catalog + 0xab64; reserved catalog slots and 9-word row list"
+    },
+    "NEW_LIST_ADDR": {
+      "value": "0x2019909c",
+      "anchor": "g_settings_item_catalog + 0xab40; reserved catalog slots and 9-word row list"
+    },
+    "POWER_LOAD_SITE": {
+      "value": "0x200201c4",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20020450, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "REGISTRY_ORIG_LIST": {
+      "value": "0x201988d0",
+      "anchor": "find_menu_tables: SD CARD row list: "
+    },
+    "REGISTRY_SD_CARD": {
+      "value": "0x20198d14",
+      "anchor": "find_menu_tables: registry[SD CARD]: count 8, list whose 6th row is catalog item 18"
+    },
+    "TXR_CALL_SITE": {
+      "value": "0x20066eb4",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20067514, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "VECTOR_DABT": {
+      "value": "0x20005030",
+      "anchor": "A32 VBAR + 0x30, validated ldr pc vector"
+    },
+    "VECTOR_DABT_ORIG": {
+      "value": "0x20005178",
+      "anchor": "handler read from VECTOR_DABT"
+    },
+    "VECTOR_PABT": {
+      "value": "0x2000502c",
+      "anchor": "A32 VBAR + 0x2c, validated ldr pc vector"
+    },
+    "VECTOR_PABT_ORIG": {
+      "value": "0x20005140",
+      "anchor": "handler read from VECTOR_PABT"
+    },
+    "ZONE_COMMAND_END": {
+      "value": "0x2019d450",
+      "anchor": "literal loaded at 0x20064ae0; exact unique normalized A32 window at traced 1.42 0x20064f08, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 1 agreeing witnesses"
+    },
+    "ZONE_COMMAND_TABLE": {
+      "value": "0x2019cd44",
+      "anchor": "find_menu_tables: g_touch_zone_command_table: ten {0x37, slot 0..9} then {0x38, 0..1}, at zone 0xe8"
+    },
+    "fw_FT_Add_Default_Modules": {
+      "value": "0x200fcee8",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200fd6a4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_FT_Done_Face": {
+      "value": "0x200f5758",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200f5f14, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_FT_Done_Library": {
+      "value": "0x200f9c5c",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200fa418, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_FT_Get_Char_Index": {
+      "value": "0x200f4f2c",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200f56e8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_FT_Load_Glyph": {
+      "value": "0x200f31d8",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200f3994, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_FT_New_Library": {
+      "value": "0x200f9b24",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200fa2e0, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_FT_New_Memory_Face": {
+      "value": "0x200f7a94",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200f8250, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_FT_Set_Pixel_Sizes": {
+      "value": "0x200f84a8",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200f8c64, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_civ_tx_pump": {
+      "value": "0x200111ec",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20011384, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_command_noop": {
+      "value": "0x2002ead4",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x2002ed94, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_current_screen": {
+      "value": "0x203de17f",
+      "anchor": "structure field +0xb from base; literal loaded at 0x20006bf0; exact unique normalized A32 window at traced 1.42 0x20006bf0, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_data_mode": {
+      "value": "0x203deec4",
+      "anchor": "structure field +0xc from base; literal loaded at 0x2000979c; exact unique normalized A32 window at traced 1.42 0x2000979c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_dialog_items": {
+      "value": "0x2018b104",
+      "anchor": "literal loaded at 0x20019584; exact unique normalized A32 window at traced 1.42 0x200197f8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_dialog_state": {
+      "value": "0x2039c580",
+      "anchor": "literal loaded at 0x20019544; exact unique normalized A32 window at traced 1.42 0x200197b8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_dir_close": {
+      "value": "0x200bbb50",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc30c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_dir_open": {
+      "value": "0x200bbaf8",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc2b4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_dir_read": {
+      "value": "0x200bbc28",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc3e4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_file_close": {
+      "value": "0x200bbe90",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc64c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_file_open": {
+      "value": "0x200bbe38",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc5f4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_file_read": {
+      "value": "0x200bbee8",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc6a4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_file_seek": {
+      "value": "0x200bbf98",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc754, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_file_write": {
+      "value": "0x200bbf40",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200bc6fc, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_font_blobs": {
+      "value": "0x2039039c",
+      "anchor": "literal loaded at 0x200adb24; exact unique normalized A32 window at traced 1.42 0x200ae2e0, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_fp_latched": {
+      "value": "0x203dca96",
+      "anchor": "literal loaded at 0x2000c744; exact unique normalized A32 window at traced 1.42 0x2000c75c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_fp_regs": {
+      "value": "0x203dcab6",
+      "anchor": "literal loaded at 0x2000691c; exact unique normalized A32 window at traced 1.42 0x2000691c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_function_screen_draw": {
+      "value": "0x20083894",
+      "anchor": "find_menu_tables: function_screen_draw: the switch's next case, 0x14 bytes on"
+    },
+    "fw_function_zone_count": {
+      "value": "0x2019ccf0",
+      "anchor": "FUNCTION_ZONE_ENTRY + count-field offset 4"
+    },
+    "fw_key_beep": {
+      "value": "0x2002fc10",
+      "anchor": "find_menu_tables: key_beep: the handler's first bl"
+    },
+    "fw_list_cursor": {
+      "value": "0x20390222",
+      "anchor": "literal loaded at 0x20017f5c; exact unique normalized A32 window at traced 1.42 0x200181ac, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_menu_dot_cmd": {
+      "value": "0x200343a8",
+      "anchor": "g_system_command_table[0x38].handler"
+    },
+    "fw_menu_draw_prev": {
+      "value": "0x20408dac",
+      "anchor": "find_menu_tables: menu draw state (previous): its 3rd literal (r6)"
+    },
+    "fw_menu_draw_state": {
+      "value": "0x20403f60",
+      "anchor": "find_menu_tables: menu draw state: its 2nd literal (r4)"
+    },
+    "fw_menu_mode": {
+      "value": "0x2039035e",
+      "anchor": "structure field +0x2 from base; literal loaded at 0x20056b6c; exact unique normalized A32 window at traced 1.42 0x20056f64, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_menu_open_screen": {
+      "value": "0x200309ec",
+      "anchor": "find_menu_tables: menu_open_screen: SCOPE's action: mov r0, #0x8; bl"
+    },
+    "fw_menu_page": {
+      "value": "0x203de193",
+      "anchor": "find_menu_tables: menu page: the handler's first literal + its ldrb offset"
+    },
+    "fw_menu_screen_draw": {
+      "value": "0x20082eb8",
+      "anchor": "find_menu_tables: menu_screen_draw: function holding mov r2,#0xde; movw r1,#0x14f; mov r0,#1"
+    },
+    "fw_menu_tile_cmd": {
+      "value": "0x20034284",
+      "anchor": "find_menu_tables: menu tile handler (command 0x37): g_system_command_table[0x37]"
+    },
+    "fw_message_records": {
+      "value": "0x2032bebc",
+      "anchor": "literal loaded at 0x200a9fc4; exact unique normalized A32 window at traced 1.42 0x200aa780, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 2 agreeing witnesses"
+    },
+    "fw_mode_byte": {
+      "value": "0x203deec3",
+      "anchor": "structure field +0xb from base; literal loaded at 0x2000979c; exact unique normalized A32 window at traced 1.42 0x2000979c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_operating_mode_change_dispatch": {
+      "value": "0x20057c84",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x2005807c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_part_button": {
+      "value": "0x200ad29c",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200ada58, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_part_clear": {
+      "value": "0x200ac64c",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200ace08, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_part_frame": {
+      "value": "0x200ad5f0",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200addac, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_part_picture": {
+      "value": "0x200abb10",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200ac2cc, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_part_text": {
+      "value": "0x200abf24",
+      "anchor": "find_menu_tables: part_text: the title's bl: ldr r2, [r0, #4]; mov r0, #1; bl"
+    },
+    "fw_push_or_hold_arm": {
+      "value": "0x2002fa78",
+      "anchor": "find_menu_tables: push_or_hold_arm: the tile cases' bl after mov r2, #0x25"
+    },
+    "fw_rf_power_now": {
+      "value": "0x203902e0",
+      "anchor": "literal loaded at 0x20006a60; exact unique normalized A32 window at traced 1.42 0x20006a60, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_rpc_wait": {
+      "value": "0x2002120c",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200214b0, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_saved_cursor": {
+      "value": "0x203de4cc",
+      "anchor": "literal loaded at 0x20006a54; exact unique normalized A32 window at traced 1.42 0x20006a54, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_screen_descriptors": {
+      "value": "0x2018f638",
+      "anchor": "find_menu_tables: g_screen_descriptor_table: SD CARD's {title, row label} pair, screen 0x2f"
+    },
+    "fw_settings_catalog": {
+      "value": "0x2018e55c",
+      "anchor": "find_menu_tables: g_settings_item_catalog: record whose en is \"Firmware Update\", index 18"
+    },
+    "fw_settings_registry": {
+      "value": "0x20198bf4",
+      "anchor": "find_menu_tables: g_settings_category_registry: the {8, list} entry for category 0x18"
+    },
+    "fw_ssif_rx0L_ring_push36": {
+      "value": "0x2005f730",
+      "anchor": "BL target of AUDIO_CALL_SITE; exact unique normalized A32 window at traced 1.42 0x200606d8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_system_command_table": {
+      "value": "0x2018d1f4",
+      "anchor": "find_menu_tables: g_system_command_table: {id, handler} records with ids counting up"
+    },
+    "fw_tick_ms": {
+      "value": "0x20390a74",
+      "anchor": "structure field +0x8 from base; literal loaded at 0x20005750; exact unique normalized A32 window at traced 1.42 0x20005750, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 2 agreeing witnesses"
+    },
+    "fw_touch_slot": {
+      "value": "0x203901f2",
+      "anchor": "find_menu_tables: touch slot: the handler's second literal"
+    },
+    "fw_ui_change_flags": {
+      "value": "0x203902d7",
+      "anchor": "literal loaded at 0x20006984; exact unique normalized A32 window at traced 1.42 0x20006984, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_ui_dialog_close": {
+      "value": "0x20019778",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200199ec, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_ui_input_poll_tick": {
+      "value": "0x2002f9dc",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x2002fca8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_ui_redraw_all": {
+      "value": "0x2039064e",
+      "anchor": "find_menu_tables: ui redraw-all flag: menu_screen_draw's 1st literal (ldrb; and r5, r0, #1)"
+    },
+    "fw_ui_show_message_dialog": {
+      "value": "0x20019648",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200198bc, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_voice_indicator": {
+      "value": "0x20390418",
+      "anchor": "literal loaded at 0x20039c10; exact unique normalized A32 window at traced 1.42 0x20039e70, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_voice_tx": {
+      "value": "0x203902c9",
+      "anchor": "literal loaded at 0x20036078; exact unique normalized A32 window at traced 1.42 0x200362d8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_voice_tx_busy": {
+      "value": "0x2005ebe8",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x2005efe0, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_voice_tx_check": {
+      "value": "0x20033638",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x2004b638, 0 words before/8 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_voice_tx_leave_screen": {
+      "value": "0x20057be4",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20057fdc, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_voice_tx_missing": {
+      "value": "0x203dc916",
+      "anchor": "literal loaded at 0x2004b238; exact unique normalized A32 window at traced 1.42 0x2004b544, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_voice_tx_paths": {
+      "value": "0x2019de60",
+      "anchor": "literal loaded at 0x20022f9c; exact unique normalized A32 window at traced 1.42 0x20023240, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "fw_voice_tx_start": {
+      "value": "0x2004b370",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x2004b724, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_voice_tx_stop": {
+      "value": "0x2004b398",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x2004b74c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "fw_voice_txr_push": {
+      "value": "0x2005f61c",
+      "anchor": "BL target of TXR_CALL_SITE; exact unique normalized A32 window at traced 1.42 0x20067514, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "probe_BODY_VER_142": {
+      "value": "0x20069014",
+      "anchor": "unique IC-7300 Ver\\0<release>\\0 tag"
+    },
+    "probe_CHEAP_END": {
+      "value": "0x205dcb60",
+      "anchor": "literal loaded at 0x20185ac4; exact unique normalized A32 window at traced 1.42 0x2018627c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 1 agreeing witnesses"
+    },
+    "probe_CHEAP_FREE_HEAD": {
+      "value": "0x20390afc",
+      "anchor": "literal loaded at 0x201843f8; exact unique normalized A32 window at traced 1.42 0x20184bb4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 4 agreeing witnesses"
+    },
+    "probe_CHEAP_START": {
+      "value": "0x20587b64",
+      "anchor": "literal loaded at 0x20185abc; exact unique normalized A32 window at traced 1.42 0x20186274, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 1 agreeing witnesses"
+    },
+    "probe_CIV_DRV": {
+      "value": "0x20390039",
+      "anchor": "literal loaded at 0x20010720; exact unique normalized A32 window at traced 1.42 0x200108b8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_CIV_DRV_POS": {
+      "value": "0x2039003b",
+      "anchor": "structure field +0x2 from base; literal loaded at 0x20010720; exact unique normalized A32 window at traced 1.42 0x200108b8, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_CIV_OWN_ADDRESS": {
+      "value": "0x203de525",
+      "anchor": "structure field +0x59 from base; literal loaded at 0x20006a54; exact unique normalized A32 window at traced 1.42 0x20006a54, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_CIV_RXBUF": {
+      "value": "0x20396ad0",
+      "anchor": "literal loaded at 0x2000a804; exact unique normalized A32 window at traced 1.42 0x2000a804, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_DIODE_SCAN": {
+      "value": "0x20390214",
+      "anchor": "literal loaded at 0x2000a600; exact unique normalized A32 window at traced 1.42 0x2000a600, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_DSP_IDENTITY": {
+      "value": "0x203def00",
+      "anchor": "literal loaded at 0x20006c00; exact unique normalized A32 window at traced 1.42 0x20006c00, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_EEPROM_MIRROR": {
+      "value": "0x203de4cc",
+      "anchor": "literal loaded at 0x20006a54; exact unique normalized A32 window at traced 1.42 0x20006a54, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_FP_LATCHED": {
+      "value": "0x203dca96",
+      "anchor": "literal loaded at 0x2000c744; exact unique normalized A32 window at traced 1.42 0x2000c75c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_REGION_CODE": {
+      "value": "0x20390212",
+      "anchor": "structure field -0x2 from base; literal loaded at 0x2000a600; exact unique normalized A32 window at traced 1.42 0x2000a600, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_RTX_ACTIVE_TCB": {
+      "value": "0x204201a4",
+      "anchor": "literal loaded at 0x201864b8; exact unique normalized A32 window at traced 1.42 0x20186c70, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 10 agreeing witnesses"
+    },
+    "probe_RTX_MAXTASKRUN": {
+      "value": "0x203355cc",
+      "anchor": "literal loaded at 0x20186ea8; exact unique normalized A32 window at traced 1.42 0x20187660, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 4 agreeing witnesses"
+    },
+    "probe_RTX_OS_TSK_RUN": {
+      "value": "0x20390a6c",
+      "anchor": "literal loaded at 0x20005750; exact unique normalized A32 window at traced 1.42 0x20005750, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 2 agreeing witnesses"
+    },
+    "probe_RTX_STACKINFO": {
+      "value": "0x203355d0",
+      "anchor": "literal loaded at 0x20186fec; exact unique normalized A32 window at traced 1.42 0x201877a4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 1 agreeing witnesses"
+    },
+    "probe_SCOPE_MODE": {
+      "value": "0x2040456c",
+      "anchor": "literal loaded at 0x20037b28; exact unique normalized A32 window at traced 1.42 0x20037d88, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_SQL_LEVEL": {
+      "value": "0x203902e3",
+      "anchor": "literal loaded at 0x2000c6e8; exact unique normalized A32 window at traced 1.42 0x2000c700, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "probe_SQL_OPEN": {
+      "value": "0x203902d9",
+      "anchor": "literal loaded at 0x2000f5b4; exact unique normalized A32 window at traced 1.42 0x2000f668, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "test_agc_hold": {
+      "value": "0x20030ce0",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x20031038, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "test_arm_flags": {
+      "value": "0x203901f3",
+      "anchor": "literal loaded at 0x200187b8; exact unique normalized A32 window at traced 1.42 0x20018a08, 8 words before/8 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "test_multi_setting": {
+      "value": "0x20390279",
+      "anchor": "literal loaded at 0x20045d30; exact unique normalized A32 window at traced 1.42 0x2004603c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "test_nb_hold": {
+      "value": "0x200305e8",
+      "anchor": "exact unique normalized A32 window at traced 1.42 0x200308f4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words"
+    },
+    "test_nb_state": {
+      "value": "0x203de176",
+      "anchor": "structure field +0x2 from base; literal loaded at 0x20006bf0; exact unique normalized A32 window at traced 1.42 0x20006bf0, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "test_ok_line0": {
+      "value": "0x2035ec50",
+      "anchor": "unique string b'The USB SEND/Keying settings were'"
+    },
+    "test_picker_list": {
+      "value": "0x20198b28",
+      "anchor": "g_settings_category_registry[0x40].list"
+    },
+    "test_picker_title": {
+      "value": "0x20359a90",
+      "anchor": "unique string b'PLAYER SET'"
+    },
+    "test_push": {
+      "value": "0x203d9d98",
+      "anchor": "literal loaded at 0x2002ec20; exact unique normalized A32 window at traced 1.42 0x2002eee0, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "test_render_request": {
+      "value": "0x20390648",
+      "anchor": "literal loaded at 0x20037364; exact unique normalized A32 window at traced 1.42 0x200375c4, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    },
+    "test_touch_state": {
+      "value": "0x203fc704",
+      "anchor": "literal loaded at 0x20063d44; exact unique normalized A32 window at traced 1.42 0x2006416c, 0 words before/16 from anchor; mask B/BL displacement, PC-relative offsets, address words; 3 agreeing witnesses"
+    }
+  },
+  "values": {
+    "FW_DIALOG_RECORD_OK": {
+      "value": "0x53",
+      "anchor": "unique message-record en[0] pointer to b'The USB SEND/Keying settings were'"
+    },
+    "FW_DIALOG_ITEM_OK": {
+      "value": "0x66",
+      "anchor": "unique hook-free type-1 item selecting FW_DIALOG_RECORD_OK"
+    },
+    "FW_DIALOG_RECORD_ARM": {
+      "value": "0x50",
+      "anchor": "unique message-record en[0] pointer to b'Load the preset memory?'"
+    },
+    "FW_DIALOG_ITEM_ARM": {
+      "value": "0x63",
+      "anchor": "unique hook-free type-2 item selecting FW_DIALOG_RECORD_ARM"
+    },
+    "FW_VOICE_TX_REFUSAL": {
+      "value": "0x2",
+      "anchor": "fw_voice_tx_check common reject arm: mov r4,#code; mov r0,r4; pop {r4-r8,pc}"
+    }
+  },
+  "checks": [
+    {
+      "address": "IDLE_CALL_SITE",
+      "length": 4,
+      "md5": "799ff131d8af1330414c24014b269bb1"
+    },
+    {
+      "address": "INPUT_CALL_SITE",
+      "length": 4,
+      "md5": "be9e9d495959eb6bac71184b50e5bdb5"
+    },
+    {
+      "address": "AUDIO_CALL_SITE",
+      "length": 4,
+      "md5": "ad9a6b0056b99375b255d1fab1dacaa2"
+    },
+    {
+      "address": "TXR_CALL_SITE",
+      "length": 4,
+      "md5": "9755f4169d29c3a8c756b59161d0918d"
+    },
+    {
+      "address": "MENU_DRAW_CALL_SITE",
+      "length": 4,
+      "md5": "6153b0d08e30143864639914ebee0a68"
+    },
+    {
+      "address": "FUNCTION_DRAW_CALL_SITE",
+      "length": 4,
+      "md5": "460ff41149b2ae36da178bd49c02906a"
+    },
+    {
+      "address": "POWER_LOAD_SITE",
+      "length": 8,
+      "md5": "68be1f411978648d50c0ce6a99b5bf23"
+    }
+  ]
+}

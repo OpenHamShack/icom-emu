@@ -1,0 +1,36 @@
+# Ghidra project (binary DBs, regenerated locally — not source of truth)
+ghidra_project/
+
+# Firmware you supply (see README.md "Firmware you supply"); default dir, overridable
+# with $ICOM_FW_DIR. Never commit Icom firmware/manuals.
+/firmware
+
+# Extracted/regenerated firmware artifacts (large binaries, reproducible from
+# tools/ against your own firmware under $ICOM_FW_DIR)
+scratch/
+*.dat
+*.ttf
+!tools/**/*.dat
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.claude/settings.local.json
+
+
+# icom-emu: Icom firmware, decoded images and manuals for every radio live here,
+# one folder per radio (private/ic7300, private/ic9700, private/ic705). Never commit
+# Icom bytes; the whole tree is ignored rather than listing file types.
+/private
+
+# icom-emu layout: vendored QEMU checkout and per-machine generated images
+qemu/qemu-src/
+machines/*/flash.bin
+machines/*/riic2_eeprom.img
+machines/*/sdcard.img
+# Homebrew-capable radio (machines/ic7300/tools/homebrew_setup.py): the loader-patched flash
+# carries Icom's firmware, and the card is regenerated on every run.
+machines/*/flash-homebrew.bin
+machines/*/sdcard-homebrew.img
+machines/*/*.tmp

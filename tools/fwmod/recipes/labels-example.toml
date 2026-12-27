@@ -1,0 +1,7 @@
+# An example labels file for `fwmod build --labels`: each line renames one SET-menu item,
+# "stock English text" = "new text". Shorter or equal text is written in place; longer text
+# is relocated (FWMOD-SPEC.md, "Labels"). The emulator test uses exactly these three.
+[rename]
+"Format" = "Format Card"
+"Unmount" = "Eject"
+"Screen Capture View" = "Screenshot Viewer"
